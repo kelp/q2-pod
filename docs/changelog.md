@@ -20,6 +20,7 @@
   - Card apps: the Q2's own card folders (`.q2`, `.tidal`, `.coverflow`, `.downpic`, `.photos`, `.sldp`) are never read as a card app, whatever files they hold.
   - Tidal: a reply whose stream address is too long for the player is passed over as a track Tidal gave no address for, instead of restarting the Q2.
   - Playback: a song whose folder and file names hold so many `}` that its path is too long for the player is not played, instead of restarting the Q2.
+  - EQ: **Presets → Search OPRA** in Advanced finds your headphones in the OPRA database and saves one of their presets, as **Import from SD /EQ** does. Each preset shows who made it. The first time, **Download OPRA database** saves it to the card over Wi-Fi (about 13 MB); **Update OPRA database** gets the latest one. EQ data from OPRA, https://github.com/opra-project/OPRA, CC BY-SA 4.0.
 - **1.9.9**:
   - Display: a new accent, **Pink**, in every theme. It comes after Green in the **Accent** row, under **Display → Appearance**.
   - Cover Flow: hold Play/Pause on a cover to change the order. **Sort**, the last row, lists Album, Artist, Year, Recently Added, Most Played and Random, and the cover stays in the middle (#513). The rated albums' covers have it too.
