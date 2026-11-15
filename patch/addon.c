@@ -115,7 +115,7 @@
 #define ADDON_CAPS                                                                                 \
     "playlist progress pages library goto sleep game audio sections art window urls sort field "   \
     "more fav now fieldtext wake audio2 dim gameview eq screen volume wifi network bar switch "    \
-    "playkept playing takeover player input needs bt seen secrets places"
+    "playkept playing takeover player input needs bt seen secrets places remote"
 #define ADDON_SECTIONS 8  /* sections an app's first page may have */
 #define SWIPE_CLAIM_PX 24 /* a sideways move this far, twice as far as up or down, is a swipe's */
 #define SWIPE_PX 60       /* and this far at the lift, more than up or down, changes section */
@@ -1630,6 +1630,7 @@ void addon_poll(void) {
         tk_snprintf(bar_was, sizeof bar_was, "%s", bar ? bar : "");
         widget_invalidate_force(*(void *const *)system_bar, (void *)0);
     }
+    addon_remote_poll();
 }
 
 /* An app asked to end through its loop, not its socket, so a frozen one stops too; restart: started

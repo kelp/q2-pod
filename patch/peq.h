@@ -649,6 +649,9 @@ void addon_eq_poll(int slot, const char *id); /* addon_eq.c: app id's EQ request
  * 30 ms an app), then the state files, kept while such an app runs (on) and removed otherwise */
 void addon_player_ask(int slot, const char *id);
 void addon_player_poll(int on);
+/* addon_remote.c: AirPlay's keys sent to a card app that asks for them (remote=<op>) */
+int addon_remote_on(void), addon_remote_key(unsigned key);
+void addon_remote_poll(void);
 /* spotify.c's Q2SPOT/1 framing (docs/librespot.md), which the card apps speak too */
 int spot_escape(const char *s, char *out, unsigned size);
 int spot_put(char *out, unsigned size, const char *s); /* "\t" and s escaped appended */
