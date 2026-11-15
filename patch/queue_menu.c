@@ -59,7 +59,8 @@ enum {
     QA_EDIT_PLAYLISTS,
     QA_REPAIR_PLAYLIST,
     QA_SORT,
-    QA_SAVE_QUEUE
+    QA_SAVE_QUEUE,
+    QA_SIMILAR
 };
 #define QM_SORTS 4 /* qm_choice: the held row's list's orders, after the play modes */
 
@@ -414,6 +415,8 @@ static int qm_run(const void *unused) {
         chapters_open(r);
     } else if (r && a == QA_SAVE_QUEUE) {
         playlist_save_queue(qm.qm_queue);
+    } else if (r && a == QA_SIMILAR) {
+        similar_click(0, 0); /* similar.c: Last.fm's similar artists' songs */
     } else if (r && a == QA_QUEUE) {
         /* A shuffle's play order is not the list's: ours (Up Next). A Play Next stock's Shuffle was
          * holding (ringnav_shuffle) goes first in it, as advanced play has no forced pick. */
@@ -736,6 +739,7 @@ static int qm_open(const void *unused) {
      * play's Now Playing has none; Back reaches that folder_page instead. */
     if (song && !navigator_window_is_exist("folder_page") && song_folder(r, st.go_folder))
         acts[n++] = QA_FOLDER;
+    if (qm.qm_kind == QM_PLAYING && artist && *artist) acts[n++] = QA_SIMILAR;
     if (qm.qm_kind == QM_PLAYING) {
         acts[n++] = QA_ADV_SHUFFLE;
         acts[n++] = QA_REPEAT;
@@ -779,7 +783,8 @@ static int qm_open(const void *unused) {
                                         N_("Select Playlists…"),
                                         N_("Repair Playlist"),
                                         0,
-                                        N_("Save Queue as Playlist") };
+                                        N_("Save Queue as Playlist"),
+                                        N_("More like this") };
     char rated[128];
     /* stock sortselect row styles */
     int painted = own_hold(), pitch = painted ? theme()->page_row : QM_ROW;
