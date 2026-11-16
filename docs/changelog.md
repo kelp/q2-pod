@@ -21,6 +21,7 @@
   - Tidal: a reply whose stream address is too long for the player is passed over as a track Tidal gave no address for, instead of restarting the Q2.
   - Playback: a song whose folder and file names hold so many `}` that its path is too long for the player is not played, instead of restarting the Q2.
   - AirPlay: while AirPlay plays, Play/Pause, the side buttons and a Bluetooth headset's keys reach a running card app that asks for them, such as a Roon app controlling the music it sends to the Q2. A headset's Play, Pause and Stop, an AirPod coming out or going back in, and a sleep timer play or pause that app instead of stopping AirPlay.
+  - AirPlay: while a card app such as a Roon app sends music to the Q2 over AirPlay, the Q2 shows its own Now Playing page with the cover, the title, artist and album, and a moving progress bar, in place of stock's AirPlay page.
 - **1.9.9**:
   - Display: a new accent, **Pink**, in every theme. It comes after Green in the **Accent** row, under **Display → Appearance**.
   - Cover Flow: hold Play/Pause on a cover to change the order. **Sort**, the last row, lists Album, Artist, Year, Recently Added, Most Played and Random, and the cover stays in the middle (#513). The rated albums' covers have it too.
