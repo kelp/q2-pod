@@ -20,7 +20,7 @@
   - Card apps: the Q2's own card folders (`.q2`, `.tidal`, `.coverflow`, `.downpic`, `.photos`, `.sldp`) are never read as a card app, whatever files they hold.
   - Tidal: a reply whose stream address is too long for the player is passed over as a track Tidal gave no address for, instead of restarting the Q2.
   - Playback: a song whose folder and file names hold so many `}` that its path is too long for the player is not played, instead of restarting the Q2.
-  - EQ: holding **Playback** in Quick Settings opens **Headphones**, a list of your saved presets with the one playing marked. Picking one plays it at once and closes the list; with EQ per Output on, that output keeps it. **EQ Off** turns the EQ off, and **EQ settings** opens the EQ page as the hold did before.
+  - EQ: holding **Playback** in Quick Settings opens **Headphones**, a list of your saved presets with the one playing marked. Picking one plays it at once and closes the list; with EQ per Output on, that output keeps it. **EQ Off** turns the EQ off, and **EQ Settings** opens the EQ page as the hold did before.
 - **1.9.9**:
   - Display: a new accent, **Pink**, in every theme. It comes after Green in the **Accent** row, under **Display → Appearance**.
   - Cover Flow: hold Play/Pause on a cover to change the order. **Sort**, the last row, lists Album, Artist, Year, Recently Added, Most Played and Random, and the cover stays in the middle (#513). The rated albums' covers have it too.
