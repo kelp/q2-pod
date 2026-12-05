@@ -20,6 +20,7 @@
   - Card apps: the Q2's own card folders (`.q2`, `.tidal`, `.coverflow`, `.downpic`, `.photos`, `.sldp`) are never read as a card app, whatever files they hold.
   - Tidal: a reply whose stream address is too long for the player is passed over as a track Tidal gave no address for, instead of restarting the Q2.
   - Playback: a song whose folder and file names hold so many `}` that its path is too long for the player is not played, instead of restarting the Q2.
+  - System: **Eject Card**, after System Update, makes the card safe to take out without shutting down. It stops playback and everything that writes to the card, then says "Safe to remove the card". A card still in use stays in, and the message names what holds it. Put a card back in and it is ready again by itself.
 - **1.9.9**:
   - Display: a new accent, **Pink**, in every theme. It comes after Green in the **Accent** row, under **Display → Appearance**.
   - Cover Flow: hold Play/Pause on a cover to change the order. **Sort**, the last row, lists Album, Artist, Year, Recently Added, Most Played and Random, and the cover stays in the middle (#513). The rated albums' covers have it too.
