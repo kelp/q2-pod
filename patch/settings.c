@@ -635,6 +635,7 @@ static const unsigned char sysset_order[] = {
     11 /* Date and time */,
     0 /* Language, with a language pack */,
     12 /* Update */,
+    15 /* Eject Card */,
     13 /* Reset */,
     5 /* Wheel Function, hidden */,
     6 /* In-Vehicle, hidden */,
@@ -1155,6 +1156,7 @@ int ringnav_systemset(widget_t *win, void *ctx) {
         for (unsigned i = 0; i < 4; ++i)
             widget_set_tr_text(list_row_into(view, moved[i][0], to_page, (void *)moved[i][1]),
                                moved[i][0]);
+        eject_row(view);
         for (unsigned i = 5; i <= 8; ++i) widget_set_visible(widget_get_child(view, i), 0, 0);
         /* Language: only while the card has a language pack's tables, which its page lists
          * (language.c); stock's own tables leave Q2 Pod's pages English. */
