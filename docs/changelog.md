@@ -22,6 +22,7 @@
   - Playback: a song whose folder and file names hold so many `}` that its path is too long for the player is not played, instead of restarting the Q2.
   - EQ: holding **Playback** in Quick Settings opens **Headphones**, a list of your saved presets with the one playing marked. Picking one plays it at once and closes the list; with EQ per Output on, that output keeps it. **EQ Off** turns the EQ off, and **EQ Settings** opens the EQ page as the hold did before.
   - Now Playing: **More Like This**, in Play/Pause's hold menu, plays up to 50 songs from your library by artists Last.fm finds similar to the playing song's artist, with a few by that artist, shuffled. It needs Wi-Fi, but no Last.fm account. It uses the API key that Link Last.fm uses.
+  - Library: **Listening Stats**, under Most Played, shows your time played and your 25 top artists, albums and songs for this week, this month, this year and all time. It counts the listens logged on the card for scrobbling, uploaded or not, so it works without an account.
 - **1.9.9**:
   - Display: a new accent, **Pink**, in every theme. It comes after Green in the **Accent** row, under **Display → Appearance**.
   - Cover Flow: hold Play/Pause on a cover to change the order. **Sort**, the last row, lists Album, Artist, Year, Recently Added, Most Played and Random, and the cover stays in the middle (#513). The rated albums' covers have it too.
