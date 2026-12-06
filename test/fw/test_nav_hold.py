@@ -1705,7 +1705,7 @@ def test_more_like_this_asks_last_fm_for_the_playing_songs_artist(hold, recs, ui
     hold.pick('More Like This')
     assert hold.dialog not in ui.stack and ui.toasts == ['No Last.fm API key in .scrobble.ini']
     lastfm = [a for a in asked if a[1] == 'LASTFM']  # tr() reads the language first
-    assert lastfm == [('/mnt/mmc/.scrobble.ini', 'LASTFM', 'API_KEY')] and not fw.calls('fw_pthread_create')
+    assert ('/mnt/mmc/.scrobble.ini', 'LASTFM', 'API_KEY') in lastfm and not fw.calls('fw_pthread_create')
 
 
 def test_now_playing_offers_a_books_chapters(hold, recs, ui):

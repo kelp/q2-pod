@@ -1,14 +1,14 @@
 /* More Like This (docs/internals.md#more-like-this): a row of Now Playing's Play/Pause hold menu
  * asks Last.fm's artist.getSimilar for the playing song's artist, on a thread of its own, and plays
  * a shuffled mix of the library's songs by the similar artists it has, with a few by the artist.
- * The key is .scrobble.ini's [LASTFM] API_KEY; getSimilar needs no session or secret. */
+ * The key is Link Last.fm's (scrobble.c's scrobble_pair): .scrobble.ini's [LASTFM] API_KEY, else
+ * Q2 Pod's own; getSimilar needs no session or secret. */
 #include "navigation.h"
 
-#define SIM_INI "/mnt/mmc/.scrobble.ini" /* scrobble.c's */
-#define SIM_CA "/etc/scrobble-ca.pem"    /* scrobble.c's, which verifies Last.fm */
-#define SIM_MIX 50                       /* songs in a mix */
-#define SIM_OWN 5                        /* of them by the playing song's artist */
-#define SIM_ASK 100                      /* similar artists asked for */
+#define SIM_CA "/etc/scrobble-ca.pem" /* scrobble.c's, which verifies Last.fm */
+#define SIM_MIX 50                    /* songs in a mix */
+#define SIM_OWN 5                     /* of them by the playing song's artist */
+#define SIM_ASK 100                   /* similar artists asked for */
 #define SIM_STR(n) #n
 #define SIM_LIMIT(n) SIM_STR(n) /* SIM_ASK in the URL */
 #define SIM_NAME 256            /* an artist's name, as keyinfo's */
@@ -291,6 +291,7 @@ static void sim_put(char *to, unsigned n, const char *s) { snprintf(to, n, "%s",
  * then the worker and its timer. A press while it asks starts nothing more. */
 int similar_click(void *ctx, event_t *event) {
     void *r;
+    char secret[256];
     if (sim.thread) {
         toast(tr("Asking Last.fm\xe2\x80\xa6"));
         return 0;
@@ -299,8 +300,7 @@ int similar_click(void *ctx, event_t *event) {
         toast(tr("This song has no artist"));
         return 0;
     }
-    sim.key[0] = 0;
-    toolsReadConfig(SIM_INI, "LASTFM", "API_KEY", sim.key, "");
+    scrobble_pair(sim.key, secret);
     if (!sim.key[0]) {
         toast(tr("No Last.fm API key in .scrobble.ini"));
         return 0;

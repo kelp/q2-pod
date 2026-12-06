@@ -10,6 +10,7 @@ import pytest
 from conftest import ROOT
 from test_nav_library_pages import Library, Songs, Ui, field
 from test_onlinematch import Net
+from test_scrobble import app_pair
 
 SOURCE = (ROOT/'patch/similar.c').read_text()
 DEFINES = dict(re.findall(r'^#define (SIM_\w+) (\d+)\b', SOURCE, re.M))
@@ -351,6 +352,15 @@ def test_no_api_key_says_so_and_asks_nothing(fw, mcl):
     q.press()
     assert q.ui.toasts == ['No Last.fm API key in .scrobble.ini']
     assert not fw.calls('fw_pthread_create') and not q.ui.timers and not q.net.urls
+
+
+def test_a_card_without_a_key_asks_with_q2_pods(fw, mcl):
+    """No API_KEY in .scrobble.ini: Link Last.fm's pair, Q2 Pod's own in a build with lastfm_app.h."""
+    app_pair(fw)
+    q = Q2(fw, mcl, key=b'')
+    assert q.press() == 0 and q.answer() == 0
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(q.net.urls[0]).query)
+    assert len(q.net.urls) == 1 and query['api_key'] == ['appkey'] and q.ui.played
 
 
 def test_no_wifi_says_so_and_asks_nothing(fw, mcl):
